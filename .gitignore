@@ -4,7 +4,7 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Local env & logs (GeessiAI needs no keys, but keep secrets out of git)
+# Local env & logs (NovaMind needs no keys, but keep secrets out of git)
 .env
 .env.*
 !.env.example
