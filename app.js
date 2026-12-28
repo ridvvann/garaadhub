@@ -1,6 +1,6 @@
 "use strict";
 
-/* NovaMind — free AI chat & image generation.
+/* GaraadHub — free AI chat & image generation.
    Text:  GET https://text.pollinations.ai/{prompt}?system=...  (Pollinations Classic, free, no key, rate-limited)
    Image: GET https://image.pollinations.ai/prompt/{prompt}?width=768&height=768&seed=...&safe=true
    Docs: https://github.com/pollinations/pollinations/blob/master/APIDOCS.md
@@ -8,31 +8,31 @@
 
 const TEXT_API = "https://text.pollinations.ai/";
 const IMAGE_API = "https://image.pollinations.ai/prompt/";
-const STORAGE_KEY = "novamind.chats.v1";
-const ACTIVE_KEY = "novamind.activeChat.v1";
-const MODE_KEY = "novamind.mode.v1";
+const STORAGE_KEY = "garaadhub.chats.v1";
+const ACTIVE_KEY = "garaadhub.activeChat.v1";
+const MODE_KEY = "garaadhub.mode.v1";
 const MAX_CHARS = 4000;
 
 const MODES = {
   general: {
     label: "General",
     system:
-      "You are NovaMind, a helpful AI assistant created by Ridvvann Abdi. Answer clearly and accurately. Use markdown headings, lists and code blocks when they help."
+      "You are GaraadHub, a helpful AI assistant created by Ridvvann Abdi. Answer clearly and accurately. Use markdown headings, lists and code blocks when they help."
   },
   creative: {
     label: "Creative",
     system:
-      "You are NovaMind in Creative mode, created by Ridvvann Abdi. Be imaginative, vivid and original. Offer fresh angles, stories, names and ideas. Use expressive markdown formatting."
+      "You are GaraadHub in Creative mode, created by Ridvvann Abdi. Be imaginative, vivid and original. Offer fresh angles, stories, names and ideas. Use expressive markdown formatting."
   },
   code: {
     label: "Code",
     system:
-      "You are NovaMind in Code mode, created by Ridvvann Abdi, a full-stack developer. Act as a senior software engineer: give working code in fenced code blocks with the language name, explain briefly, note edge cases and best practices."
+      "You are GaraadHub in Code mode, created by Ridvvann Abdi, a full-stack developer. Act as a senior software engineer: give working code in fenced code blocks with the language name, explain briefly, note edge cases and best practices."
   },
   concise: {
     label: "Concise",
     system:
-      "You are NovaMind in Concise mode, created by Ridvvann Abdi. Answer in as few words as possible while staying complete. Prefer short bullet points. No filler, no preamble."
+      "You are GaraadHub in Concise mode, created by Ridvvann Abdi. Answer in as few words as possible while staying complete. Prefer short bullet points. No filler, no preamble."
   }
 };
 
@@ -271,7 +271,7 @@ function welcomeHtml() {
     '<div class="welcome">' +
     '<div class="welcome-mark" aria-hidden="true">' +
     '<svg viewBox="0 0 64 64" width="38" height="38"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M32 8l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="url(#wg)"/><circle cx="48" cy="48" r="5" fill="#2dd4bf"/></svg></div>' +
-    '<h2>How can <span class="grad">NovaMind</span> help?</h2>' +
+    '<h2>How can <span class="grad">GaraadHub</span> help?</h2>' +
     "<p>Chat, write code, brainstorm ideas, or generate images — free, no account needed. " +
     "Built by Ridvvann Abdi, Full-Stack Web Developer &amp; Certified AI Engineer.</p>" +
     '<div class="suggestions">' + cards + "</div></div>"
@@ -280,7 +280,7 @@ function welcomeHtml() {
 
 function messageHtml(chat, msg, index) {
   const isUser = msg.role === "user";
-  const name = isUser ? "You" : "NovaMind";
+  const name = isUser ? "You" : "GaraadHub";
   const avatar = isUser ? "🧑" : "✦";
   let body = "";
 
@@ -426,11 +426,11 @@ function exportChat() {
   const lines = [
     "# " + chat.title,
     "",
-    "_Exported from NovaMind by Ridvvann Abdi · " + new Date().toLocaleString() + "_",
+    "_Exported from GaraadHub by Ridvvann Abdi · " + new Date().toLocaleString() + "_",
     ""
   ];
   for (const m of chat.messages) {
-    lines.push("## " + (m.role === "user" ? "You" : "NovaMind") + " · " + new Date(m.ts).toLocaleString(), "");
+    lines.push("## " + (m.role === "user" ? "You" : "GaraadHub") + " · " + new Date(m.ts).toLocaleString(), "");
     if (m.type === "image" && m.imageUrl) {
       lines.push("![Generated image](" + m.imageUrl + ")", "", "Prompt: " + (m.prompt || ""), "");
     } else {
@@ -441,7 +441,7 @@ function exportChat() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = chat.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "novamind-chat";
+  a.download = chat.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "garaadhub-chat";
   a.download += ".md";
   document.body.appendChild(a);
   a.click();
@@ -455,7 +455,7 @@ function setGenerating(on) {
   generating = on;
   els.sendBtn.disabled = on;
   els.stopBtn.hidden = !on;
-  setStatus(on ? (imageMode ? "Generating image…" : "NovaMind is thinking…") : "Free tier · no account needed");
+  setStatus(on ? (imageMode ? "Generating image…" : "GaraadHub is thinking…") : "Free tier · no account needed");
 }
 
 function buildPrompt(chat) {
@@ -464,10 +464,10 @@ function buildPrompt(chat) {
     .filter((m) => m.type !== "image" && !m.error && !m.pending)
     .slice(-10);
   const transcript = recent
-    .map((m) => (m.role === "user" ? "User: " : "NovaMind: ") + m.content)
+    .map((m) => (m.role === "user" ? "User: " : "GaraadHub: ") + m.content)
     .join("\n\n");
   const capped = transcript.length > 6000 ? transcript.slice(-6000) : transcript;
-  return capped + "\n\nNovaMind:";
+  return capped + "\n\nGaraadHub:";
 }
 
 async function fetchTextReply(chat) {
@@ -540,7 +540,7 @@ async function generateReply(chat) {
   const patchThinking = () => {
     const el = els.messages.querySelector('[data-msg-id="' + thinking.id + '"] .msg-content');
     if (el) {
-      el.innerHTML = '<span class="typing" aria-label="NovaMind is typing"><i></i><i></i><i></i></span>' +
+      el.innerHTML = '<span class="typing" aria-label="GaraadHub is typing"><i></i><i></i><i></i></span>' +
         '<span class="thinking-label">' + MODES[currentMode].label + " mode…</span>";
     }
   };
@@ -676,8 +676,8 @@ function setImageMode(on) {
   els.chatModeBtn.setAttribute("aria-pressed", String(!on));
   els.imageModeBtn.setAttribute("aria-pressed", String(on));
   els.promptInput.placeholder = on
-    ? "Describe the image you want NovaMind to create…"
-    : "Message NovaMind…";
+    ? "Describe the image you want GaraadHub to create…"
+    : "Message GaraadHub…";
   els.composerHint.textContent = on
     ? "Image mode: your prompt becomes a free AI-generated image."
     : "Ask anything — answers come from a free AI service.";
@@ -754,7 +754,7 @@ els.messages.addEventListener("click", async (ev) => {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "novamind-image-" + msg.id + ".jpg";
+        a.download = "garaadhub-image-" + msg.id + ".jpg";
         document.body.appendChild(a);
         a.click();
         a.remove();

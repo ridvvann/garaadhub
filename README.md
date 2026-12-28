@@ -1,8 +1,10 @@
-# NovaMind ✦
+# GaraadHub ✦
+
+From *garaad*, Somali for "wisdom / intelligence".
 
 **Free AI chat & image generation — no account, no API key, no paywall.**
 
-NovaMind is an original AI chat platform inspired by modern AI chat interfaces, built by
+GaraadHub is an original AI chat platform inspired by modern AI chat interfaces, built by
 **Ridvvann Abdi**, Full-Stack Web Developer & Certified AI Engineer (Computer Science degree holder).
 
 🌐 Portfolio: [portfolio.geessitech.xyz](https://portfolio.geessitech.xyz/)
@@ -12,14 +14,14 @@ NovaMind is an original AI chat platform inspired by modern AI chat interfaces, 
 - 💬 **AI chat** with conversation history saved in your browser (localStorage)
 - 🗂 **Sidebar** — new chat, switch, search, and delete conversations
 - 🎛 **Modes** — General, Creative, Code, and Concise, each with its own system prompt
-- 🖼 **Image generation** — describe an image and NovaMind creates it, with download
+- 🖼 **Image generation** — describe an image and GaraadHub creates it, with download
 - ✨ **Streaming-style replies** with stop and regenerate controls
 - 📝 **Safe markdown rendering** — headings, lists, bold, inline code, and code blocks with copy buttons (HTML is escaped, so model/user text can't inject markup)
 - ⧉ **Copy any message** and **export conversations** as `.md` files
 - 💡 **Suggestion cards** to get started in one tap
 - 📱 **Responsive dark UI** with a collapsible sidebar on mobile
 - ♿ Accessible labels, keyboard support (Enter to send, Shift+Enter for a new line), character count, auto-resizing composer
-- ⚠ **Honest offline fallback** — if the free AI service is unreachable or rate-limited, NovaMind says so clearly instead of faking an answer, with a one-tap retry
+- ⚠ **Honest offline fallback** — if the free AI service is unreachable or rate-limited, GaraadHub says so clearly instead of faking an answer, with a one-tap retry
 
 ## How it works
 
