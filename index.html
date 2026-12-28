@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeessiAI — Free AI Chat &amp; Image Generation</title>
+  <meta name="description" content="GeessiAI is a free AI chat and image generation platform built by Ridvvann Abdi, Full-Stack Web Developer and Certified AI Engineer." />
+  <meta name="theme-color" content="#0b0f14" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232dd4bf'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0f14'/%3E%3Cpath d='M32 10l4.5 13.5L50 28l-13.5 4.5L32 46l-4.5-13.5L14 28l13.5-4.5z' fill='url(%23g)'/%3E%3Ccircle cx='46' cy='46' r='5' fill='%232dd4bf'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="scrim" id="scrim" hidden></div>
+
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Conversation sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="30" height="30"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M32 8l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="url(#bg1)"/><circle cx="48" cy="48" r="5" fill="#2dd4bf"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>GeessiAI</strong>
+          <small>Free AI chat &amp; images</small>
+        </span>
+        <button class="icon-btn sidebar-close" id="sidebarClose" type="button" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn" type="button">
+        <span aria-hidden="true">＋</span> New chat
+      </button>
+
+      <label class="search-box">
+        <span class="sr-only">Search chats</span>
+        <span aria-hidden="true">⌕</span>
+        <input id="chatSearch" type="search" placeholder="Search chats…" autocomplete="off" />
+      </label>
+
+      <nav class="chat-list" id="chatList" aria-label="Chat history"></nav>
+      <p class="chat-list-empty" id="chatListEmpty" hidden>No chats match your search.</p>
+
+      <footer class="sidebar-footer">
+        <p>Built by <strong>Ridvvann Abdi</strong><br />
+        Full-Stack Web Developer &amp;<br />Certified AI Engineer</p>
+        <a href="https://portfolio.geessitech.xyz/" target="_blank" rel="noopener noreferrer">View portfolio ↗</a>
+      </footer>
+    </aside>
+
+    <!-- ============ Main ============ -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <h1 id="chatTitle">New chat</h1>
+          <p id="statusLine" role="status" aria-live="polite">Free tier · no account needed</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="mode-wrap">
+            <span class="sr-only">Assistant mode</span>
+            <select id="modeSelect" aria-label="Assistant mode">
+              <option value="general">✦ General</option>
+              <option value="creative">🎨 Creative</option>
+              <option value="code">💻 Code</option>
+              <option value="concise">⚡ Concise</option>
+            </select>
+          </label>
+          <button class="ghost-btn" id="exportBtn" type="button" title="Download this conversation as Markdown">⬇ Export .md</button>
+        </div>
+      </header>
+
+      <section class="messages" id="messages" aria-label="Conversation" aria-live="off"></section>
+
+      <section class="composer-wrap">
+        <div class="composer" id="composer">
+          <div class="composer-tools">
+            <div class="segmented" role="group" aria-label="Message type">
+              <button type="button" id="chatModeBtn" class="segmented-btn active" aria-pressed="true">💬 Chat</button>
+              <button type="button" id="imageModeBtn" class="segmented-btn" aria-pressed="false">🖼 Image</button>
+            </div>
+            <span class="composer-hint" id="composerHint">Ask anything — answers come from a free AI service.</span>
+          </div>
+          <div class="composer-row">
+            <label class="sr-only" for="promptInput">Message GeessiAI</label>
+            <textarea id="promptInput" rows="1" maxlength="4000" placeholder="Message GeessiAI…"></textarea>
+            <button class="stop-btn" id="stopBtn" type="button" hidden aria-label="Stop generation">■ Stop</button>
+            <button class="send-btn" id="sendBtn" type="button" aria-label="Send message">➤</button>
+          </div>
+          <div class="composer-meta">
+            <span>Enter to send · Shift+Enter for a new line</span>
+            <span id="charCount" aria-label="Character count">0 / 4000</span>
+          </div>
+        </div>
+        <p class="disclaimer">GeessiAI can make mistakes. Free requests are rate-limited by the AI provider — if a reply fails, wait a moment and retry.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

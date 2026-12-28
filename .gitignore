@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local env & logs (GeessiAI needs no keys, but keep secrets out of git)
+.env
+.env.*
+!.env.example
+*.log
+
+# Netlify local state
+.netlify/
+
+# Dependencies (none required — static site)
+node_modules/
